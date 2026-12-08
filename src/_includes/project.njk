@@ -1,0 +1,28 @@
+---
+layout: base.njk
+---
+<article class="project">
+  <header class="project-header">
+    <p class="eyebrow"><a href="/">Work</a></p>
+    <h1>{{ title }}</h1>
+    {% if summary %}<p class="lede">{{ summary }}</p>{% endif %}
+    <dl class="project-meta">
+      {% if role %}<div><dt>Role</dt><dd>{{ role }}</dd></div>{% endif %}
+      {% if tools %}<div><dt>Tools</dt><dd>{{ tools }}</dd></div>{% endif %}
+      {% if when %}<div><dt>When</dt><dd>{{ when }}</dd></div>{% endif %}
+      {% if context %}<div><dt>Context</dt><dd>{{ context }}</dd></div>{% endif %}
+    </dl>
+  </header>
+
+  {% if cover %}{% figure cover, coverAlt %}{% endif %}
+
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+
+  {% set next = collections.projects | getNextCollectionItem(page) %}
+  <nav class="project-nav" aria-label="More projects">
+    <a href="/">← All work</a>
+    {% if next %}<a href="{{ next.url }}">Next: {{ next.data.title }} →</a>{% endif %}
+  </nav>
+</article>

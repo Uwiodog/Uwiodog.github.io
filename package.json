@@ -1,0 +1,16 @@
+{
+  "name": "uwidogcum",
+  "version": "1.0.0",
+  "description": "Portfolio site built with Eleventy",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "rm -rf docs && eleventy"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}
