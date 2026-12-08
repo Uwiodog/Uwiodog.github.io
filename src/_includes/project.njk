@@ -6,6 +6,12 @@ layout: base.njk
     <p class="eyebrow"><a href="/">Work</a></p>
     <h1>{{ title }}</h1>
     {% if summary %}<p class="lede">{{ summary }}</p>{% endif %}
+    {% if liveDemo %}
+    <p class="demo-cta">
+      <a class="button" href="{{ links[liveDemo] }}" target="_blank" rel="noopener">Try the live demo ↗</a>
+      <span class="demo-note">Opens in a new tab. The server may take up to a minute to wake up.</span>
+    </p>
+    {% endif %}
     <dl class="project-meta">
       {% if role %}<div><dt>Role</dt><dd>{{ role }}</dd></div>{% endif %}
       {% if tools %}<div><dt>Tools</dt><dd>{{ tools }}</dd></div>{% endif %}

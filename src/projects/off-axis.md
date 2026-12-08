@@ -6,6 +6,7 @@ role: Designer and developer
 tools: Figma, JavaScript, Node.js, Claude API
 when: 2026
 context: Final-year major project, BA (Hons) Creative Media, DkIT
+liveDemo: offAxis
 # cover: /images/off-axis/cover.jpg
 # coverAlt: Describe the cover image
 ---

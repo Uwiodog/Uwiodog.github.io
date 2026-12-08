@@ -4,6 +4,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/images");
   // Stops GitHub Pages running Jekyll over the built site
   eleventyConfig.addPassthroughCopy({ "src/.nojekyll": ".nojekyll" });
+  // Tells GitHub Pages to serve this site at andrewnathanael.com
+  eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
 
   // Pages with `draft: true` show up with `npm start` but are left out of `npm run build`
   eleventyConfig.addPreprocessor("drafts", "*", (data) => {

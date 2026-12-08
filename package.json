@@ -4,7 +4,8 @@
   "description": "Portfolio site built with Eleventy",
   "scripts": {
     "start": "eleventy --serve",
-    "build": "rm -rf docs && eleventy"
+    "build": "rm -rf docs && eleventy",
+    "dev": "(cd ../IndividualMajor1 && npm start) & eleventy --serve"
   },
   "keywords": [],
   "author": "",
