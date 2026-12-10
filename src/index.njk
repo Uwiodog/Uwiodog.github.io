@@ -1,0 +1,120 @@
+---
+title: Home
+permalink: /
+---
+{%- set start = leak.projects | selectattr("id", "equalto", leak.startOn) | first -%}
+{%- set first = start.slides[0] -%}
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andrew Nathanael · Interaction &amp; media designer</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="canonical" href="{{ site.url }}/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body class="leak" style="--accent: {{ first.accent }}">
+  <a class="skip-link" href="#index">Skip to the work</a>
+
+  <div class="leak-glow" aria-hidden="true" data-glow>
+    <img src="{{ first.img }}" alt="" class="is-on" style="--glow: {{ first.glow or 0.6 }}">
+  </div>
+  <div class="leak-fade" aria-hidden="true"></div>
+  <svg class="leak-grain" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+
+  <div class="wrap">
+    <header class="top">
+      <span>Andrew Nathanael · Portfolio 2026</span>
+      <nav aria-label="Main">
+        <a href="/work/">Work</a>
+        <a href="/about/">About</a>
+        <a href="/times-keep-changing/">Podcast</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Andrew<br>Nathanael</h1>
+        <p class="hero-line">Interaction &amp; media designer. <em class="accent">Every colour on this page is borrowed from the work.</em></p>
+        <p class="hero-sub">BA (Hons) Creative Media, DkIT 2026. AI story engines, live DJ visuals, event branding and podcasts. Pick a project; its slides set the light.</p>
+      </div>
+
+      <div class="carousel" role="region" aria-roledescription="carousel" aria-label="{{ start.name }} slides" data-carousel>
+        <div class="polaroid polaroid-back" aria-hidden="true">
+          <img src="{{ start.slides[1].img }}" alt="" data-next style="background: {{ start.slides[1].paper or '#000' }}">
+        </div>
+        <figure class="polaroid polaroid-front">
+          <div class="frame" data-frame style="background: {{ first.paper or '#000' }}">
+            <img src="{{ first.img }}" alt="{{ first.alt }}" class="is-on" style="object-fit: {{ first.fit or 'cover' }}">
+          </div>
+          <figcaption aria-live="polite">
+            <span data-caption>{{ start.num }} / {{ start.name }} · {{ first.cap }}</span>
+            <span data-counter>01 / {{ "0" if start.slides.length < 10 }}{{ start.slides.length }}</span>
+          </figcaption>
+        </figure>
+        <span class="tape" aria-hidden="true"></span>
+
+        <div class="controls" hidden data-controls>
+          <button type="button" class="round" data-prev aria-label="Previous slide"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button type="button" class="round" data-next-btn aria-label="Next slide"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          <div class="dots" data-dots></div>
+          <button type="button" class="round" data-pause aria-label="Pause slideshow">
+            <svg class="i-pause" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            <svg class="i-play" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="index" class="index" aria-labelledby="index-title">
+      <div class="index-head">
+        <h2 id="index-title">Index of work</h2>
+        <span>{{ "0" if leak.projects.length < 10 }}{{ leak.projects.length }} projects · pick one to leak · <a href="/work/">browse all by tag</a></span>
+      </div>
+      <ul class="rows">
+        {%- for p in leak.projects %}
+        <li>
+          <button type="button" class="row" data-pick="{{ p.id }}" aria-pressed="{{ 'true' if p.id == leak.startOn else 'false' }}">
+            <span class="row-num">{{ p.num }}</span>
+            <img class="row-thumb" src="{{ p.slides[0].img }}" alt="" loading="lazy">
+            <span class="row-name">{{ p.name }}</span>
+            <span class="row-kind">{{ p.kind }}</span>
+            <span class="row-tags">{{ p.tags }} · {{ p.year }}</span>
+          </button>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+
+    <section class="now" aria-labelledby="now-title">
+      <div class="now-text">
+        <p class="eyebrow accent">Now leaking</p>
+        <h2 id="now-title" class="accent" data-now-name>{{ start.name }}</h2>
+        <p class="now-blurb" data-now-blurb>{{ start.blurb }}</p>
+        <p class="now-credit" data-now-credit>{{ start.credit }}</p>
+        <a class="case-link" href="{{ start.url }}" data-now-link>Open the case study <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="swatches">
+        <span class="eyebrow">Every slide, and the colour it leaks</span>
+        <div class="swatch-grid" data-swatches>
+          {%- for s in start.slides %}
+          <a class="swatch" href="{{ start.url }}"><img src="{{ s.img }}" alt="" loading="lazy" style="background: {{ s.paper or '#000' }}"><span class="chip" style="background: {{ s.accent }}"></span><span class="swatch-label">{{ s.accent }}<br>{{ s.cap }}</span></a>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <footer class="bottom">
+      <span>© {% year %} Andrew Nathanael</span>
+      <span><a href="/about/">About &amp; contact</a> · andrewnathanael.com</span>
+    </footer>
+  </div>
+
+  <script id="leak-data" type="application/json">{{ leak | dump | safe }}</script>
+  <script src="/js/home.js" defer></script>
+</body>
+</html>

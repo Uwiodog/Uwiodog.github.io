@@ -1,0 +1,57 @@
+{
+  "startOn": "tai",
+  "interval": 3800,
+  "projects": [
+    {
+      "id": "offaxis", "num": "01", "name": "OFF AXIS", "kind": "A writer-controlled AI story engine",
+      "tags": "web · llm · interactive", "year": "2026", "url": "/projects/off-axis/",
+      "blurb": "The writer steers the story and the AI follows. Designed and built end to end as my final-year major project.",
+      "credit": "Design & build: Andrew Nathanael · Node.js, Claude API, Figma",
+      "slides": [
+        { "img": "/images/home/oa-cube.jpg", "cap": "Logo", "alt": "OFF AXIS logo: a glowing teal glass cube", "accent": "#7FE0D6", "paper": "#050607", "fit": "contain" },
+        { "img": "/images/home/oa-landing.jpg", "cap": "Landing page", "alt": "OFF AXIS landing page: Writing a story with statistics, beside a cut-away teal planet", "accent": "#69C3BD" },
+        { "img": "/images/home/oa-process.jpg", "cap": "Process page", "alt": "OFF AXIS process page: How it was built", "accent": "#8BD6CF" },
+        { "img": "/images/home/oa-stats.jpg", "cap": "Story statistics", "alt": "Panel of story statistics with sliders for each character", "accent": "#6FA8FF", "paper": "#0D0D0D", "fit": "contain" },
+        { "img": "/images/home/oa-editor.jpg", "cap": "Story editor", "alt": "The OFF AXIS story editor with memories and controls", "accent": "#4FC3BE", "fit": "contain" }
+      ]
+    },
+    {
+      "id": "tai", "num": "02", "name": "Live visuals, Malmö", "kind": "Edited DJ visuals for Tai Husky's set",
+      "tags": "live-visuals · video · motion", "year": "2026", "url": "/projects/malmo-visuals/",
+      "blurb": "An edge-traced loop I edited in six colourways for a DJ set at an international convention of 5,900+ people.",
+      "credit": "Edit & motion: Andrew Nathanael",
+      "slides": [
+        { "img": "/images/home/tai-cyan.jpg", "cap": "Cyan pass", "alt": "TAI HUSKY visual, cyan edge-trace on black", "accent": "#5FC0E4" },
+        { "img": "/images/home/tai-purple.jpg", "cap": "Purple pass", "alt": "TAI HUSKY visual, magenta and violet edge-trace", "accent": "#E65AA8" },
+        { "img": "/images/home/tai-red.jpg", "cap": "Red pass", "alt": "TAI HUSKY visual, red edge-trace with the name along the bottom", "accent": "#F2544F" },
+        { "img": "/images/home/tai-orange.jpg", "cap": "Orange pass", "alt": "TAI HUSKY visual, amber edge-trace", "accent": "#E3A04A" },
+        { "img": "/images/home/tai-detail.jpg", "cap": "Detail", "alt": "Close-up of the edge-traced texture", "accent": "#5FC0E4" },
+        { "img": "/images/home/tai-sphere.jpg", "cap": "TouchDesigner sphere", "alt": "A sphere built from text, rendered in TouchDesigner on lilac", "accent": "#C87DFF", "paper": "#C79CFF" }
+      ]
+    },
+    {
+      "id": "bnb", "num": "03", "name": "Bark and Bone wristbands", "kind": "Event wristbands, from illustrated concept to print",
+      "tags": "event · print · illustration", "year": "2026", "url": "/projects/wristbands/",
+      "blurb": "Fabric wristbands for Bark and Bone Sled Dogs' Christmas night in Dublin on 5 December: illustrated Santa-hat concepts first, then a snowflake design sent to print.",
+      "credit": "Illustration & print design: Andrew Nathanael",
+      "slides": [
+        { "img": "/images/home/bnb-band-hand.jpg", "cap": "Printed band", "alt": "A printed Bark and Bone wristband held up, reading 05/12/2026 Dublin", "accent": "#7CCBEE", "paper": "#1C1A19", "fit": "contain", "glow": 0.45 },
+        { "img": "/images/home/bnb-final-bands.jpg", "cap": "Final print files", "alt": "Three blue snowflake wristband designs: Bark and Bone, Sled Dogs, 05/12/2026, Dublin", "accent": "#2CAEE2" },
+        { "img": "/images/home/bnb-band-bag.jpg", "cap": "The full run", "alt": "A bag full of printed Bark and Bone wristbands", "accent": "#A9D8F2", "paper": "#1C1A19", "fit": "contain", "glow": 0.45 },
+        { "img": "/images/home/bnb-concept-bands.jpg", "cap": "Illustrated concepts", "alt": "Three earlier wristband concepts on a magenta-to-orange gradient with a Santa-hat wolf mascot", "accent": "#E0609A" }
+      ]
+    },
+    {
+      "id": "podcast", "num": "04", "name": "Times Keep Changing", "kind": "Podcast by Power Trio: identity and website",
+      "tags": "web · audio · branding", "year": "2025", "url": "/times-keep-changing/",
+      "blurb": "Identity, recording and a website with episode pages, audio players and transcripts.",
+      "credit": "Branding, audio & web: Andrew Nathanael",
+      "slides": [
+        { "img": "/images/home/pod-logo.jpg", "cap": "Logo", "alt": "Times Keep Changing logo with a microphone over spectrum lines", "accent": "#FF4D8A", "fit": "contain" },
+        { "img": "/images/home/pod-home.jpg", "cap": "Home page", "alt": "Podcast home page: the logo over rainbow stripes with a video player", "accent": "#5BD0FF" },
+        { "img": "/images/home/pod-episodes.jpg", "cap": "Episodes page", "alt": "Episode list, Monday to Friday, over rainbow stripes", "accent": "#C6E04A" },
+        { "img": "/images/home/pod-studio.jpg", "cap": "In the studio", "alt": "Recording session around a table in the studio", "accent": "#9FB8FF", "glow": 0.4 }
+      ]
+    }
+  ]
+}
