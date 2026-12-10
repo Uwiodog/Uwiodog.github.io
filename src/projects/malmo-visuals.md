@@ -2,6 +2,9 @@
 title: Live visuals, Malmö
 summary: Visuals I designed and edited for a DJ's live set at an international convention with 5,900+ attendees.
 order: 2
+year: 2026
+featured: true
+tags: [live-visuals, video, motion, event]
 role: Visual designer and editor
 tools: TODO
 when: February 2026

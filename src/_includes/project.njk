@@ -3,7 +3,7 @@ layout: base.njk
 ---
 <article class="project">
   <header class="project-header">
-    <p class="eyebrow"><a href="/">Work</a></p>
+    <p class="eyebrow"><a href="/work/">Work</a></p>
     <h1>{{ title }}</h1>
     {% if summary %}<p class="lede">{{ summary }}</p>{% endif %}
     {% if liveDemo %}
@@ -18,6 +18,13 @@ layout: base.njk
       {% if when %}<div><dt>When</dt><dd>{{ when }}</dd></div>{% endif %}
       {% if context %}<div><dt>Context</dt><dd>{{ context }}</dd></div>{% endif %}
     </dl>
+    {% if tags %}
+    <ul class="tag-list project-tags" aria-label="Tags: see related work">
+      {%- for tag in tags %}
+      <li><a class="tag" href="/work/?tags={{ tag | urlencode }}">{{ tag }}</a></li>
+      {%- endfor %}
+    </ul>
+    {% endif %}
   </header>
 
   {% if cover %}{% figure cover, coverAlt %}{% endif %}
@@ -28,7 +35,7 @@ layout: base.njk
 
   {% set next = collections.projects | getNextCollectionItem(page) %}
   <nav class="project-nav" aria-label="More projects">
-    <a href="/">← All work</a>
+    <a href="/work/">← All work</a>
     {% if next %}<a href="{{ next.url }}">Next: {{ next.data.title }} →</a>{% endif %}
   </nav>
 </article>

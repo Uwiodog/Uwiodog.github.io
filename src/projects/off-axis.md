@@ -2,6 +2,9 @@
 title: OFF AXIS
 summary: A writer-controlled AI story app. The writer steers the story and the AI follows.
 order: 1
+year: 2026
+featured: true
+tags: [web, llm, interactive, ux, node]
 role: Designer and developer
 tools: Figma, JavaScript, Node.js, Claude API
 when: 2026

@@ -1,7 +1,11 @@
 module.exports = function (eleventyConfig) {
   // Files copied straight to docs/ untouched
   eleventyConfig.addPassthroughCopy("src/css");
+  eleventyConfig.addPassthroughCopy("src/js");
   eleventyConfig.addPassthroughCopy("src/images");
+  // The Times Keep Changing podcast site: a finished static site, copied as is
+  eleventyConfig.addPassthroughCopy("src/times-keep-changing");
+  eleventyConfig.ignores.add("src/times-keep-changing/**");
   // Stops GitHub Pages running Jekyll over the built site
   eleventyConfig.addPassthroughCopy({ "src/.nojekyll": ".nojekyll" });
   // Tells GitHub Pages to serve this site at andrewnathanael.com
@@ -14,11 +18,32 @@ module.exports = function (eleventyConfig) {
     }
   });
 
-  // All project pages, sorted by the `order` value in their front matter
-  eleventyConfig.addCollection("projects", (collectionApi) =>
+  // All project pages: newest `year` first, then by `order`
+  const byOrder = (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99);
+  const allProjects = (collectionApi) =>
     collectionApi
       .getFilteredByGlob("src/projects/*.md")
-      .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
+      .sort((a, b) => (b.data.year ?? 0) - (a.data.year ?? 0) || byOrder(a, b));
+
+  eleventyConfig.addCollection("projects", allProjects);
+
+  // Every tag used by a project, with how many projects use it (most used first).
+  // Powers the tag buttons on /work/.
+  eleventyConfig.addCollection("projectTags", (collectionApi) => {
+    const counts = new Map();
+    for (const project of allProjects(collectionApi)) {
+      for (const tag of project.data.tags || []) {
+        counts.set(tag, (counts.get(tag) || 0) + 1);
+      }
+    }
+    return [...counts]
+      .map(([tag, count]) => ({ tag, count }))
+      .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+  });
+
+  // collections.projects | featured -> only `featured: true`, sorted by `order`
+  eleventyConfig.addFilter("featured", (projects) =>
+    projects.filter((p) => p.data.featured).sort(byOrder)
   );
 
   // {% figure "/images/off-axis/sketch.jpg", "Alt text", "Optional caption" %}

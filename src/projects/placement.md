@@ -4,6 +4,8 @@ summary: Flyers, signage, WordPress updates and product photography for two loca
 order: 4
 # Remove this line to include the page in the live site. Drafts show with `npm start` only.
 draft: true
+year: 2025
+tags: [graphic-design, print, photography, web, wordpress]
 role: Design placement
 tools: TODO
 when: TODO

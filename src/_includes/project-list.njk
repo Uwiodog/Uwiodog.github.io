@@ -1,9 +1,6 @@
+{#- Featured projects for the home page. Set `featured: true` on a project to show it here. -#}
 <ul class="project-list">
-{%- for project in collections.projects %}
-<li class="project-card"><a href="{{ project.url }}">
-{%- if project.data.cover %}<img src="{{ project.data.cover }}" alt="" loading="lazy">{% endif -%}
-<h3>{{ project.data.title }}</h3>
-<p>{{ project.data.summary }}</p>
-</a></li>
+{%- for project in collections.projects | featured %}
+{% include "project-card.njk" %}
 {%- endfor %}
 </ul>

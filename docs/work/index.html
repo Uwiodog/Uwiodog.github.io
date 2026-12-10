@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work · Andrew</title>
+  <meta name="description" content="Everything Andrew has made, searchable and filterable by tag.">
+  <link rel="canonical" href="https://andrewnathanael.com/work/">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="site-name" href="/">Andrew</a>
+    <nav aria-label="Main">
+      <a href="/work/" aria-current="page">Work</a>
+      <a href="/about/">About</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Work</h1>
+<p class="lede">Everything I've made, newest first. Pick tags to narrow it down: they combine, so <em>web</em> + <em>llm</em> shows only projects that are both.</p>
+
+<div class="work-controls">
+  <label class="visually-hidden" for="work-search">Search projects</label>
+  <input id="work-search" class="work-search" type="search" placeholder="Search projects, tools, years…" autocomplete="off">
+
+  <div class="tag-filter" role="group" aria-label="Filter by tag">
+    <button type="button" class="tag" data-tag="event" aria-pressed="false">event <span class="count">2</span></button>
+    <button type="button" class="tag" data-tag="branding" aria-pressed="false">branding <span class="count">1</span></button>
+    <button type="button" class="tag" data-tag="illustration" aria-pressed="false">illustration <span class="count">1</span></button>
+    <button type="button" class="tag" data-tag="interactive" aria-pressed="false">interactive <span class="count">1</span></button>
+    <button type="button" class="tag" data-tag="live-visuals" aria-pressed="false">live-visuals <span class="count">1</span></button>
+    <button type="button" class="tag" data-tag="llm" aria-pressed="false">llm <span class="count">1</span></button>
+    <button type="button" class="tag" data-tag="motion" aria-pressed="false">motion <span class="count">1</span></button>
+    <button type="button" class="tag" data-tag="node" aria-pressed="false">node <span class="count">1</span></button>
+    <button type="button" class="tag" data-tag="print" aria-pressed="false">print <span class="count">1</span></button>
+    <button type="button" class="tag" data-tag="ux" aria-pressed="false">ux <span class="count">1</span></button>
+    <button type="button" class="tag" data-tag="video" aria-pressed="false">video <span class="count">1</span></button>
+    <button type="button" class="tag" data-tag="web" aria-pressed="false">web <span class="count">1</span></button>
+  </div>
+
+  <p class="work-status">
+    <span id="work-count" aria-live="polite">3 projects</span>
+    <button type="button" id="work-clear" class="link-button" hidden>Clear filters</button>
+  </p>
+</div>
+
+<ul class="project-list" id="work-list">
+<li class="project-card"
+    data-tags="web llm interactive ux node"
+    data-search="off axis a writer-controlled ai story app. the writer steers the story and the ai follows. figma, javascript, node.js, claude api 2026 web llm interactive ux node">
+  <a class="card-link" href="/projects/off-axis/">
+    <h3>OFF AXIS</h3>
+    <p>A writer-controlled AI story app. The writer steers the story and the AI follows.</p>
+  </a>
+  <div class="card-foot">
+    <ul class="tag-list" aria-label="Tags">
+      <li><a class="tag" href="/work/?tags=web" data-tag="web">web</a></li>
+      <li><a class="tag" href="/work/?tags=llm" data-tag="llm">llm</a></li>
+      <li><a class="tag" href="/work/?tags=interactive" data-tag="interactive">interactive</a></li>
+      <li><a class="tag" href="/work/?tags=ux" data-tag="ux">ux</a></li>
+      <li><a class="tag" href="/work/?tags=node" data-tag="node">node</a></li>
+    </ul><span class="card-year">2026</span>
+  </div>
+</li>
+
+<li class="project-card"
+    data-tags="live-visuals video motion event"
+    data-search="live visuals, malmö visuals i designed and edited for a dj&#39;s live set at an international convention with 5,900+ attendees. todo 2026 live-visuals video motion event">
+  <a class="card-link" href="/projects/malmo-visuals/">
+    <h3>Live visuals, Malmö</h3>
+    <p>Visuals I designed and edited for a DJ&#39;s live set at an international convention with 5,900+ attendees.</p>
+  </a>
+  <div class="card-foot">
+    <ul class="tag-list" aria-label="Tags">
+      <li><a class="tag" href="/work/?tags=live-visuals" data-tag="live-visuals">live-visuals</a></li>
+      <li><a class="tag" href="/work/?tags=video" data-tag="video">video</a></li>
+      <li><a class="tag" href="/work/?tags=motion" data-tag="motion">motion</a></li>
+      <li><a class="tag" href="/work/?tags=event" data-tag="event">event</a></li>
+    </ul><span class="card-year">2026</span>
+  </div>
+</li>
+
+<li class="project-card"
+    data-tags="event print illustration branding"
+    data-search="conversation wristbands colour-coded wristbands that let guests show how open they are to chatting. todo 2026 event print illustration branding">
+  <a class="card-link" href="/projects/wristbands/">
+    <h3>Conversation wristbands</h3>
+    <p>Colour-coded wristbands that let guests show how open they are to chatting.</p>
+  </a>
+  <div class="card-foot">
+    <ul class="tag-list" aria-label="Tags">
+      <li><a class="tag" href="/work/?tags=event" data-tag="event">event</a></li>
+      <li><a class="tag" href="/work/?tags=print" data-tag="print">print</a></li>
+      <li><a class="tag" href="/work/?tags=illustration" data-tag="illustration">illustration</a></li>
+      <li><a class="tag" href="/work/?tags=branding" data-tag="branding">branding</a></li>
+    </ul><span class="card-year">2026</span>
+  </div>
+</li>
+
+</ul>
+<p id="work-empty" class="work-empty" hidden>Nothing matches all of those. Try removing a tag.</p>
+
+<script src="/js/work.js" defer></script>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Andrew · <a href="mailto:TODO@example.com">TODO@example.com</a></p>
+  </footer>
+</body>
+</html>

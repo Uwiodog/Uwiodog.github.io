@@ -1,0 +1,21 @@
+{#- One project card. Expects `project` (an item from collections.projects).
+    data-tags and data-search are read by /js/work.js for filtering. -#}
+<li class="project-card"
+    data-tags="{{ project.data.tags | join(' ') }}"
+    data-search="{{ [project.data.title, project.data.summary, project.data.tools, project.data.year, project.data.tags | join(' ')] | join(' ') | lower }}">
+  <a class="card-link" href="{{ project.url }}">
+    {%- if project.data.cover %}<img src="{{ project.data.cover }}" alt="" loading="lazy">{% endif %}
+    <h3>{{ project.data.title }}</h3>
+    <p>{{ project.data.summary }}</p>
+  </a>
+  <div class="card-foot">
+    {%- if project.data.tags %}
+    <ul class="tag-list" aria-label="Tags">
+      {%- for tag in project.data.tags %}
+      <li><a class="tag" href="/work/?tags={{ tag | urlencode }}" data-tag="{{ tag }}">{{ tag }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if project.data.year %}<span class="card-year">{{ project.data.year }}</span>{% endif %}
+  </div>
+</li>

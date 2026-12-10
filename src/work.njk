@@ -1,0 +1,33 @@
+---
+layout: base.njk
+title: Work
+summary: Everything Andrew has made, searchable and filterable by tag.
+permalink: /work/
+---
+<h1>Work</h1>
+<p class="lede">Everything I've made, newest first. Pick tags to narrow it down: they combine, so <em>web</em> + <em>llm</em> shows only projects that are both.</p>
+
+<div class="work-controls">
+  <label class="visually-hidden" for="work-search">Search projects</label>
+  <input id="work-search" class="work-search" type="search" placeholder="Search projects, tools, years…" autocomplete="off">
+
+  <div class="tag-filter" role="group" aria-label="Filter by tag">
+    {%- for t in collections.projectTags %}
+    <button type="button" class="tag" data-tag="{{ t.tag }}" aria-pressed="false">{{ t.tag }} <span class="count">{{ t.count }}</span></button>
+    {%- endfor %}
+  </div>
+
+  <p class="work-status">
+    <span id="work-count" aria-live="polite">{{ collections.projects.length }} projects</span>
+    <button type="button" id="work-clear" class="link-button" hidden>Clear filters</button>
+  </p>
+</div>
+
+<ul class="project-list" id="work-list">
+{%- for project in collections.projects %}
+{% include "project-card.njk" %}
+{%- endfor %}
+</ul>
+<p id="work-empty" class="work-empty" hidden>Nothing matches all of those. Try removing a tag.</p>
+
+<script src="/js/work.js" defer></script>

@@ -2,6 +2,9 @@
 title: Conversation wristbands
 summary: Colour-coded wristbands that let guests show how open they are to chatting.
 order: 3
+year: 2026
+featured: true
+tags: [event, print, illustration, branding]
 role: TODO
 tools: TODO
 when: December 2026

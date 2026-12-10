@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: Work
+title: Home
 ---
 
 # Hi, I'm Andrew.
@@ -11,3 +11,5 @@ TODO: Short intro. I'm a 2026 Creative Media graduate from DkIT who designs …
 ## Selected work
 
 {% include "project-list.njk" %}
+
+<p class="see-all"><a href="/work/">Browse all {{ collections.projects.length }} projects, searchable by tag →</a></p>

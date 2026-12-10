@@ -14,13 +14,44 @@ Built with Eleventy 3. Content lives in `src/`. The built site goes to `docs/`, 
 | `src/_data/site.json` | Your name, tagline, email, site URL |
 | `src/_includes/base.njk` | Shared layout: header, nav, footer |
 | `src/_includes/project.njk` | Project page layout: title, summary, role/tools/when/context |
-| `src/index.md` | Home page with the project grid |
+| `src/index.md` | Home page: intro plus `featured` projects |
+| `src/work.njk` | `/work/`: every project, with search and combinable tag filters |
+| `src/js/work.js` | The filtering and search on `/work/` |
+| `src/_includes/project-card.njk` | The card used on both the home page and `/work/` |
 | `src/about.md` | About page |
-| `src/projects/*.md` | One file per project. `order:` sets its place in the grid |
+| `src/projects/*.md` | One file per project |
 | `src/images/<project>/` | Images for each project |
 | `src/css/style.css` | All styles |
 
-Project front matter: `title`, `summary`, `order`, `role`, `tools`, `when`, `context`, plus optional `cover` and `coverAlt` for the card and header image. Add `draft: true` to hide a page from the live site.
+## Adding a project
+
+Create `src/projects/<slug>.md`:
+
+```yaml
+---
+title: Storm photography
+summary: One sentence that makes someone want to click.
+year: 2024            # sorts /work/ (newest first) and shows on the card
+when: December 2024   # free text shown on the project page
+featured: false       # true = also shown on the home page
+order: 5              # position among featured projects (lower = first)
+tags: [photography, series]
+role: Photographer and editor
+tools: Lightroom, Photoshop
+context: Year 3 module, DkIT
+cover: /images/storm-photography/cover.jpg
+coverAlt: Lightning over a dark field
+---
+```
+
+**Tags** drive browsing. On `/work/`, selected tags combine, so `web` + `llm` shows only projects that have both. The filter is kept in the URL (`/work/?tags=web,llm`), so you can link straight to a filtered view. Tag rules:
+
+- lowercase, with hyphens instead of spaces (`live-visuals`, not `Live Visuals`)
+- reuse existing tags where you can, so they group things together
+- mix the kind of work (`web`, `video`, `print`) with topics and tools (`llm`, `touchdesigner`)
+- never use `all` or `projects` as a tag: Eleventy reserves those names
+
+Add `draft: true` to hide a page from the live site.
 
 Add images in Markdown with:
 
