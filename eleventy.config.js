@@ -6,6 +6,9 @@ module.exports = function (eleventyConfig) {
   // The Times Keep Changing podcast site: a finished static site, copied as is
   eleventyConfig.addPassthroughCopy("src/times-keep-changing");
   eleventyConfig.ignores.add("src/times-keep-changing/**");
+  // Case study pages: finished static pages, copied as is
+  eleventyConfig.addPassthroughCopy("src/case-study");
+  eleventyConfig.ignores.add("src/case-study/**");
   // Stops GitHub Pages running Jekyll over the built site
   eleventyConfig.addPassthroughCopy({ "src/.nojekyll": ".nojekyll" });
   // Tells GitHub Pages to serve this site at andrewnathanael.com
