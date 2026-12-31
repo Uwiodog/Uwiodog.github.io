@@ -983,3 +983,36 @@ background: linear-gradient(0deg, rgba(84,20,101,1) 0%, rgba(0,0,0,1) 100%);
                 height: 250px;
             }
         }
+/* ---- Fixes (2026-12-31) ----
+   1. The global h1/h2 colours above (meant for the about page) made the home page
+      quote and "Meet our team" text dark grey on the dark cards. Keep them white.
+   2. "View Episode" was an inline link, so its padding overlapped the date line,
+      and it sat at a different height in each card. Pin it to the card bottom. */
+.card .content h1:not(.neon-txt1),
+.card .content h2 {
+    color: #fff;
+}
+
+.episode-card {
+    display: flex;
+    flex-direction: column;
+}
+.episode-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.episode-meta {
+    margin-top: auto;
+}
+.play-button {
+    display: inline-block;
+    text-decoration: none;
+    margin-top: 0.75rem;
+}
+.play-button:hover {
+    background-color: #43a047;
+}
+/* "* { gap: 2rem }" at the top applies to any flex box, so zero it here */
+.episode-card, .episode-info { gap: 0; }
