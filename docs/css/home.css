@@ -31,6 +31,7 @@ img { max-width: 100%; }
 .leak-glow img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   filter: blur(110px) saturate(1.6); opacity: 0; transition: opacity 1200ms ease;
+  will-change: opacity; /* blur once, then just fade: stops a stutter on every slide change */
 }
 .leak-glow img.is-on { opacity: var(--glow, 0.6); }
 .leak-fade { position: absolute; top: 720px; left: 0; right: 0; height: 600px; background: linear-gradient(180deg, rgba(10,10,11,0), var(--bg)); pointer-events: none; }

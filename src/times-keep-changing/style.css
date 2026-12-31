@@ -1016,3 +1016,46 @@ background: linear-gradient(0deg, rgba(84,20,101,1) 0%, rgba(0,0,0,1) 100%);
 }
 /* "* { gap: 2rem }" at the top applies to any flex box, so zero it here */
 .episode-card, .episode-info { gap: 0; }
+
+/* ---- Speed fixes (2026-12-31) ----
+   The neon title animated a huge text-shadow, which repainted the page on every
+   frame. Same look, but now two glow layers (pink, cyan) cross-fade with opacity,
+   which the browser does without repainting. */
+.neon-txt1 {
+    animation: none;
+    text-shadow: none;
+    position: relative;
+    isolation: isolate;
+}
+.neon-txt1::before,
+.neon-txt1::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    color: transparent;
+    pointer-events: none;
+    will-change: opacity;
+    animation: neon-fade 1.5s infinite alternate;
+}
+.neon-txt1::before {
+    text-shadow: 0 0 3px #ff005e, 0 0 8px #ff005e, 0 0 18px #ff005e, 0 0 38px #ff005e, 0 0 78px #ff005e;
+    animation-direction: alternate-reverse;
+}
+.neon-txt1::after {
+    text-shadow: 0 0 8px #00d4ff, 0 0 18px #00d4ff, 0 0 38px #00d4ff, 0 0 78px #00d4ff, 0 0 158px #00d4ff;
+}
+@keyframes neon-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .neon-txt1::before, .neon-txt1::after { animation: none; }
+    .neon-txt1::after { opacity: 0; }
+}
+
+/* The 50px blur behind each card is only visible while the hover effect spins,
+   so only pay for it then. */
+.card:not(:hover)::after {
+    backdrop-filter: none;
+}
